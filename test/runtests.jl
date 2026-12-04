@@ -104,7 +104,7 @@ end
   @test all(xA .≈ xB)
 end
 
-@testset "3-arg Tansposed matrix multiply tests" begin
+@testset "3-arg Transposed matrix multiply tests" begin
   m, n = 10, 15
   A = sprand(m, n, 0.4)
   B = SparseMatrixCOO(A)
