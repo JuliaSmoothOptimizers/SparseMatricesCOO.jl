@@ -102,7 +102,13 @@ end
   mul!(xA, A', y)
   mul!(xB, B', y)
   @test all(xA .≈ xB)
+end
 
+@testset "3-arg Transposed matrix multiply tests" begin
+  m, n = 10, 15
+  A = sprand(m, n, 0.4)
+  B = SparseMatrixCOO(A)
+  T = eltype(A)
   yA = Array{T}(undef, m, n)
   x = rand(n, n)
   mul!(yA, A, x)
@@ -117,9 +123,12 @@ end
   xB = Array{T}(undef, n, m)
   mul!(xB, transpose(B), y)
   @test all(xA .≈ xB)
-  allocs = @allocated mul!(yB, B, x)
+  allocs = @allocated mul!(xB, transpose(B), y)
   @test allocs == 0
+end
 
+@testset "3-arg Complex matrix multiply tests" begin
+  m, n = 10, 15
   A = sprand(ComplexF64, m, n, 0.4)
   B = SparseMatrixCOO(A)
   T = eltype(A)
